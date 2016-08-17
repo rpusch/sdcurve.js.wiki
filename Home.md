@@ -1,6 +1,6 @@
 SDCurve.js is a library built to make subdivision curves easy to create, interact with, and use in visualizations.
 
-## Setup and Creative a Curve
+## Setup and Creative a Curve (`new SDCurve()`)
 
 Download sdcurve.js from the Github repository and include it in your HTML or project file: https://github.com/rpusch/sdcurve.js/
 
@@ -24,7 +24,7 @@ You can optionally specify more information about the curve by providing more fi
 
 To change these properties on an existing curve, or to query the value of these properties, the following functions exist: `resolution()`, `type()`, `open()`, `degree()`, `catmullAlpha()`. These functions accept an argument which will change the value of the curve's property and recompute the curve as needed, and will also return the current value.
 
-## Drawing a Curve
+## Drawing a Curve (`curve()`)
 
 To access the curve points, call the `curve()` function on an existing curve object. `curve()` returns an array of maps, which contain the curve points themselves (under each `point` field) as well as information on how each curve point was calculated (under each `weights` field). 
 
