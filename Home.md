@@ -1,0 +1,1 @@
+SDCurve.js is a library built to make subdivision curves easy to create, interact with, and use in visualizations. 
