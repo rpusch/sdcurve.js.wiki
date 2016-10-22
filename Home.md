@@ -42,7 +42,10 @@ Then, the curve can be drawn to any SVG element by specifying `lineFunction(myCu
 
 Here are some example curves showing the various curve types.
 
-(Images here)
+![Sample Curves](http://oi67.tinypic.com/1z3cxmc.jpg)
+
+Left: Two B-Spline curves (blue: degree 2, green: degree 5).
+Right: Two interpolating curves (red: Catmull-Rom, light blue: Dyn-Levin).
 
 ## Getting Points Along the Curve
 
