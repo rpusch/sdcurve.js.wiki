@@ -86,5 +86,22 @@ Here are some examples of how to use `moveCurve`.
     var pt = myCurve.getClosestPoint(clickPt);
     myCurve.moveCurve(pt, mouseDelta);
 
+`moveCurve` also returns a point map that describes which points were moved and to where. You can use this map to change other curves, via `adjustPoints`, that share the same control point structure as the curve that was moved.
+
 ## Tips for using SDCurve.js
 
+* We recommend you use the B-spline and Catmull-Rom curve types for smooth or interpolating curves.
+* Moving a Catmull-Rom curve requires a bit more recalculation than moving either the B-spline or Dyn-Levin control types, but the curve should still be responsive on most browsers and platforms. If the Dyn-Levin scheme produces curves pleasing to your visualization, and performance is sluggish with Catmull-Rom, try using the Dyn-Levin scheme instead.
+* If you have many control points that are close together, you may try to reduce the resolution of your curve from the default 5 to keep performance crisp.
+* SDCurve can be used to resample a series of points (for example, dense points from drawing a curve via mouse input into a series of usable control points). Create a temporary curve object with resolution 0, and then use the `pointAt` function to sample equally spaced points between 0 and 1. 
+
+An example of this is below:
+
+    var denseMouseInput; // an array of many points from a user drawing a stroke on the screen
+    var numSamples = 10; // change denseMouseInput to be a "similar" curve using only this many points
+    var tempCurve = new SDCurve({ points: denseMouseInput, resolution: 0});
+    var newPoints = [];
+    for(var i=0; i<numSamples; i++)
+        newPoints.push(tempCurve.pointAt( i / (numSamples-1) ).pointOnCurve);
+    
+    var myCurve = new SDCurve({points: newPoints}); // the new curve with only 10 control points
