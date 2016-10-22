@@ -75,10 +75,12 @@ To do this, call the `moveCurve(pointToMove, delta, width)` function:
 * `delta`: The movement vector. Note that this is not the desired point's final position, but rather a vector for how much it should move.
 * `width` (optional): How many of the underlying control points will be allowed to move. This is the "sharpness" or "smoothness" factor, and depends on the curve scheme used. Typical values will be between 1 and 3. (default: 1)
 
+Here are some examples of how to use `moveCurve`.
+
     // move the halfway point of the curve down 20 pixels
     var pt = myCurve.pointAt(0.5);
     myCurve.moveCurve(pt, {x:0,y:20});
-
+    
     // drag the curve around based on the user's mouse click
     var clickPt, mouseDelta; // assume these variables are saved from the mouse events
     var pt = myCurve.getClosestPoint(clickPt);
