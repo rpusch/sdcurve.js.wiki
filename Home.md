@@ -44,7 +44,7 @@ Here are some example curves showing the various curve types.
 
 (Images here)
 
-## Interacting with the Curve
+## Getting Points Along the Curve
 
 To get a point some distance along the curve, call the `pointAt(u)` function, where 0 <= `u` <= 1 (u=0 is the start of the curve and u=1 is the end of the curve). The distance is relative to the arclength of the curve.
 
@@ -57,4 +57,32 @@ Both the `pointAt` and `getClosestPoint` functions return an object with the fol
 * `weights`: How `pointOnCurve` was calculated from the array of control points provided. Returns a map of indices into the points() array mapped to the weight coefficient. All coefficients will sum to 1.
 
 For most applications, you will only be interested in the `pointOnCurve` attribute.
+
+## Interacting with the Curve
+
+To reset the control points to a new set of points, call the `points(ptArray)` function and pass in a new array of control points. The old points will be overwritten and the new curve will be created.
+
+To adjust only some of the control points, call the `adjustPoints(map)` function. The parameter is a map between control point indices and new positions. Only the parts of the curve that are affected by the changed control points will be updated, which improves performance. Here is an example of `adjustPoints`:
+
+    // move the control point at index 1 and index 3 to new positions
+    var newPts = {1: {x:30, y:40}, 3: {x:100, 200}};
+    myCurve.adjustPoints(newPts);
+
+Both the above methods require understanding of the underlying control points to change the curve. In SDCurve.js, it is possible to move the curve without any knowledge of the underlying control point structure (for example, to move the curve from a user's mouse click to a new position). 
+
+To do this, call the `moveCurve(pointToMove, delta, width)` function:
+* `pointToMove`: The object returned from either the `pointAt` or `getClosestPoint` function, outlined above. This will let you move any point along the curve (measured by arclength), or the closest point on the curve from any point in space, such as a mouse click.
+* `delta`: The movement vector. Note that this is not the desired point's final position, but rather a vector for how much it should move.
+* `width` (optional): How many of the underlying control points will be allowed to move. This is the "sharpness" or "smoothness" factor, and depends on the curve scheme used. Typical values will be between 1 and 3. (default: 1)
+
+    // move the halfway point of the curve down 20 pixels
+    var pt = myCurve.pointAt(0.5);
+    myCurve.moveCurve(pt, {x:0,y:20});
+
+    // drag the curve around based on the user's mouse click
+    var clickPt, mouseDelta; // assume these variables are saved from the mouse events
+    var pt = myCurve.getClosestPoint(clickPt);
+    myCurve.moveCurve(pt, mouseDelta);
+
+## Tips for using SDCurve.js
 
