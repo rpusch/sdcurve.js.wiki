@@ -95,7 +95,7 @@ Here are some examples of how to use `moveCurve`.
 
 * We recommend you use the B-spline and Catmull-Rom curve types for smooth or interpolating curves.
 * Moving a Catmull-Rom curve requires a bit more recalculation than moving either the B-spline or Dyn-Levin control types, but the curve should still be responsive on most browsers and platforms. If the Dyn-Levin scheme produces curves pleasing to your visualization, and performance is sluggish with Catmull-Rom, try using the Dyn-Levin scheme instead.
-* If you have many control points that are close together, you may try to reduce the resolution of your curve from the default 5 to keep performance crisp.
+* If you have many control points that are close together, and you are frequently moving the curve, you may try to reduce the resolution of your curve from the default 5 to keep performance crisp.
 * SDCurve can be used to resample a series of points (for example, dense points from drawing a curve via mouse input into a series of usable control points). Create a temporary curve object with resolution 0, and then use the `pointAt` function to sample equally spaced points between 0 and 1. 
 
 An example of this is below:
